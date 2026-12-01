@@ -3,9 +3,9 @@ import { View, Text, StyleSheet, TouchableWithoutFeedback, ScrollView } from 're
 import CenterMessage from '../components/CenterMessage';
 import { colors } from '../theme';
 
-export default class Countries extends React.Component {
+export default class Cities extends React.Component {
   static navigationOptions = {
-    title: 'Countries',
+    title: 'Cities',
     headerTitleStyle: {
       color: 'white',
       fontSize: 20,
@@ -14,20 +14,20 @@ export default class Countries extends React.Component {
   };
 
   navigate = (item) => {
-    this.props.navigation.navigate('Countries', { currency: item });
+    this.props.navigation.navigate('City', { city: item });
   };
 
   render() {
-    const { countries } = this.props; // ✅ Cities now passed as a prop
+    const { cities } = this.props; // ✅ Cities now passed as a prop
     return (
-      <ScrollView contentContainerStyle={[!countries.length && { flex: 1 }]}>
-        <View style={[!countries.length && { justifyContent: 'center', flex: 1 }]}>
-          {!countries.length && <CenterMessage message="No saved countries!" />}
-          {countries.map((item, index) => (
+      <ScrollView contentContainerStyle={[!cities.length && { flex: 1 }]}>
+        <View style={[!cities.length && { justifyContent: 'center', flex: 1 }]}>
+          {!cities.length && <CenterMessage message="No saved cities!" />}
+          {cities.map((item, index) => (
             <TouchableWithoutFeedback onPress={() => this.navigate(item)} key={index}>
-              <View style={styles.countriesContainer}>
-                <Text style={styles.countries}>{item.countries}</Text>
-                <Text style={styles.currency}>{item.currency}</Text>
+              <View style={styles.cityContainer}>
+                <Text style={styles.city}>{item.city}</Text>
+                <Text style={styles.country}>{item.country}</Text>
               </View>
             </TouchableWithoutFeedback>
           ))}
@@ -38,15 +38,15 @@ export default class Countries extends React.Component {
 }
 
 const styles = StyleSheet.create({
-  countriesContainer: {
+  cityContainer: {
     padding: 10,
     borderBottomWidth: 2,
     borderBottomColor: colors.primary,
   },
-  countries: {
+  city: {
     fontSize: 20,
   },
-  currency: {
+  country: {
     color: 'rgba(0, 0, 0, .5)',
   },
 });

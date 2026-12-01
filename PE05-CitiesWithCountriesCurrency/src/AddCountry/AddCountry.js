@@ -23,11 +23,11 @@ class AddCountry extends React.Component {
     }
 
     const newCountry = {
-      countries,
-      currency,
-      id: uuid.v4(),
-      locations: [],
-    };
+  countries,
+  currency,
+  id: uuid.v4(),
+  currencies: [],
+};
 
     this.props.addCountry(newCountry);
 
@@ -37,7 +37,9 @@ class AddCountry extends React.Component {
         currency: '',
       },
       () => {
-        this.props.navigation.navigate('Countries');
+        this.props.navigation.navigate('CountriesNav', {
+  screen: 'Countries',
+});
       }
     );
   };
